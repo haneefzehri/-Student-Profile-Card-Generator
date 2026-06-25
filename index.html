@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Profile Card Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div class="bg-scene">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+<div class="bg-noise"></div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal-box">
+    <div class="modal-icon danger"><i class="fas fa-trash-alt"></i></div>
+    <h3>Delete Profile Card</h3>
+    <p id="deleteModalText">Are you sure you want to remove this student's profile card? This action cannot be undone.</p>
+    <div class="modal-btns">
+      <button class="modal-cancel" onclick="closeDeleteModal()">Cancel</button>
+      <button class="modal-confirm" id="confirmDeleteBtn" onclick="confirmDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="app-wrapper">
+  <!-- Header -->
+  <header class="app-header">
+    <div class="logo-row">
+      <div class="logo-icon"><i class="fas fa-id-card-clip"></i></div>
+      <h1>Student Profile <span>Generator</span></h1>
+    </div>
+    <p>Create beautiful student profile cards using modern JavaScript features — Template Literals, Default Parameters, and Enhanced Object Literals.</p>
+    <div class="concept-tags">
+      <span class="concept-tag"><i class="fas fa-circle"></i> Template Literals</span>
+      <span class="concept-tag"><i class="fas fa-circle"></i> Default Parameters</span>
+      <span class="concept-tag"><i class="fas fa-circle"></i> Enhanced Object Literals</span>
+    </div>
+  </header>
+
+  <div class="main-grid">
+    <aside class="form-panel">
+      <div class="form-panel-title">
+        <i class="fas fa-user-plus"></i> Student Details
+      </div>
+
+      <form id="studentForm" onsubmit="return false;">
+        <div class="form-group">
+          <label for="fname">First Name</label>
+          <input type="text" id="fname" class="form-input" placeholder="e.g. Sarah" maxlength="30" required>
+        </div>
+        <div class="form-group">
+          <label for="lname">Last Name</label>
+          <input type="text" id="lname" class="form-input" placeholder="e.g. Mitchell" maxlength="30" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="age">Age</label>
+            <input type="number" id="age" class="form-input" placeholder="21" min="15" max="60">
+          </div>
+          <div class="form-group">
+            <label for="year">Year</label>
+            <select id="year" class="form-select">
+              <option value="Freshman">Freshman</option>
+              <option value="Sophomore">Sophomore</option>
+              <option value="Junior" selected>Junior</option>
+              <option value="Senior">Senior</option>
+              <option value="Graduate">Graduate</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="major">Major</label>
+          <input type="text" id="major" class="form-input" placeholder="e.g. Computer Science" maxlength="50" required>
+        </div>
+        <div class="form-group">
+          <label for="university">University <span class="optional">(optional)</span></label>
+          <input type="text" id="university" class="form-input" placeholder="e.g. MIT" maxlength="60">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="gpa">GPA <span class="optional">(0–4.0)</span></label>
+            <input type="number" id="gpa" class="form-input" placeholder="3.75" min="0" max="4" step="0.01">
+          </div>
+          <div class="form-group">
+            <label for="email">Email <span class="optional"></span></label>
+            <input type="email" id="email" class="form-input" placeholder="sarah@uni.edu" maxlength="60">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Skills <span class="optional">(press Enter or click +)</span></label>
+          <div class="skills-input-wrap">
+            <input type="text" id="skillInput" class="form-input" placeholder="Type a skill..." maxlength="25">
+            <button type="button" class="btn-add-skill" onclick="addSkill()" aria-label="Add skill"><i class="fas fa-plus"></i></button>
+          </div>
+          <div class="skills-tags" id="skillsTags"></div>
+        </div>
+        <div class="form-group">
+          <label for="bio">Bio <span class="optional">(max 120 chars)</span></label>
+          <textarea id="bio" class="form-input" rows="2" placeholder="A short bio about the student..." maxlength="120" style="resize:none;"></textarea>
+        </div>
+        <button type="button" class="btn-generate" onclick="generateCard()">
+          <i class="fas fa-wand-magic-sparkles"></i> Generate Profile Card
+        </button>
+        <button type="button" class="btn-clear" onclick="clearForm()">
+          <i class="fas fa-eraser" style="margin-right:4px;"></i> Clear Form
+        </button>
+      </form>
+    </aside>
+
+    <section class="cards-panel">
+      <div class="cards-panel-header">
+        <h2 class="cards-panel-title">
+          <i class="fas fa-layer-group"></i> Generated Cards
+        </h2>
+        <span class="card-count" id="cardCount">0 cards</span>
+      </div>
+      <div class="cards-grid" id="cardsGrid">
+        <div class="empty-state" id="emptyState">
+          <i class="fas fa-user-group"></i>
+          <p>No profile cards yet.<br>Fill in the form and <strong>generate your first card</strong>.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script src="./app.js"></script>
+</body>
+</html>
